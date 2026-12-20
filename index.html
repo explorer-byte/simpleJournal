@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple, fast, private micro-journal for daily reflection. Entries stay on your device.">
+  <title>Micro Journal</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='%237a9b76'/%3E%3C/svg%3E">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Micro Journal</h1>
+        <p id="todayLabel" class="muted"></p>
+      </div>
+      <div id="streakPill" class="streak" hidden></div>
+    </header>
+
+    <section class="card composer" aria-labelledby="composerHeading">
+      <h2 id="composerHeading" class="visually-hidden">New entry</h2>
+      <label class="prompt" for="entryText">One small reflection</label>
+      <textarea id="entryText" rows="3" maxlength="500" autofocus
+        placeholder="What stands out from today?" autocomplete="off"></textarea>
+      <div class="composer-meta">
+        <span id="formError" class="error" role="alert"></span>
+        <span id="charCount" class="muted small">0 / 500</span>
+      </div>
+
+      <fieldset>
+        <legend>Mood</legend>
+        <div id="moodGroup" class="chips" role="radiogroup" aria-label="Mood"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Day rating</legend>
+        <div id="ratingGroup" class="rating" role="radiogroup" aria-label="Day rating from 1 to 5"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tags <span class="muted small">(optional)</span></legend>
+        <div id="quickTags" class="chips"></div>
+        <div class="tag-row">
+          <input id="tagInput" type="text" inputmode="text" autocomplete="off"
+            placeholder="Add a tag, e.g. family" aria-label="Add a custom tag">
+          <button id="addTagButton" type="button" class="ghost">Add</button>
+        </div>
+        <div id="selectedTags" class="chips selected" aria-live="polite"></div>
+      </fieldset>
+
+      <div class="actions">
+        <button id="cancelEditButton" type="button" class="ghost" hidden>Cancel edit</button>
+        <button id="saveButton" type="button" class="primary">Save entry</button>
+      </div>
+      <p class="muted small hint">Tip: press Ctrl/⌘ + Enter to save. Aim for under 10 seconds — a line is enough.</p>
+    </section>
+
+    <section aria-labelledby="historyHeading">
+      <div class="history-head">
+        <h2 id="historyHeading">Your entries</h2>
+        <input id="searchInput" type="search" placeholder="Search text or #tag" aria-label="Search entries">
+      </div>
+      <div id="activeFilter" class="active-filter" hidden>
+        <span id="activeFilterLabel"></span>
+        <button id="clearFilterButton" type="button" class="ghost small-button">Clear</button>
+      </div>
+      <div id="entryList"></div>
+      <p id="emptyState" class="empty muted">Nothing here yet. Your first line is the whole job.</p>
+    </section>
+
+    <footer class="card footer">
+      <p><strong>Private by design.</strong> Entries are stored only in this browser on this device. Nothing is sent anywhere.</p>
+      <div class="footer-actions">
+        <button id="exportButton" type="button" class="ghost">Export JSON</button>
+        <label class="ghost file-label" for="importInput">Import JSON</label>
+        <input id="importInput" type="file" accept="application/json,.json" hidden>
+        <button id="clearButton" type="button" class="ghost danger">Delete all</button>
+      </div>
+      <p id="footerMessage" class="muted small" role="status"></p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
