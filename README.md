@@ -1,3 +1,31 @@
+# simpleJournal
+
+A simple, fast and private micro-journal for daily reflection. Each entry
+is small and structured (short text, tags, a mood and a 1-5 day rating)
+and designed to take under 10 seconds, so the habit is easy to keep.
+Entries are stored only in your browser on your device: no accounts, no
+network calls, no analytics.
+
+**What it does**
+
+- Quick structured entries: text up to 500 characters, tags, mood, rating
+- One-tap common tags, pre-selected mood and rating, Ctrl/Cmd + Enter to save
+- Calm chronological list grouped by day, with a gentle streak counter
+- Search and tag filtering
+- Export and import entries as JSON for backup or moving devices
+- Light and dark styling, no build step and no dependencies
+
+**Run it**
+
+Open `index.html` directly in a browser, or serve the folder:
+
+```sh
+python3 -m http.server 8000
+# then visit http://localhost:8000
+```
+
+---
+
 # Micro Journal
 
 A simple, fast, and private micro-journaling app for daily reflection with
